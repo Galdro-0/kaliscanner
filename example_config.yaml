@@ -1,0 +1,21 @@
+# Example configuration file for KaliScanner
+# Copy this and rename it (e.g., config.yaml), then pass with --config
+
+tools_paths:
+  # Example if dirsearch was installed from git
+  dirsearch: "/opt/dirsearch/dirsearch.py"
+
+wordlists:
+  # Example using SecLists paths
+  dir_small: "/usr/share/seclists/Discovery/Web-Content/common.txt"
+  dir_medium: "/usr/share/seclists/Discovery/Web-Content/directory-list-2.3-medium.txt"
+  dir_large: "/usr/share/seclists/Discovery/Web-Content/directory-list-2.3-big.txt"
+
+timeouts:
+  nmap: 3600 # Allow 1 hour for Nmap
+
+zap:
+  api_key: "YOUR_ZAP_API_KEY_GOES_HERE"
+  proxy: "http://127.0.0.1:8080"
+
+output_base_dir: "/home/kali/scan_reports"

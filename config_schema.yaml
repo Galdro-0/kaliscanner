@@ -1,0 +1,38 @@
+# Config Schema for KaliScanner
+# Describes the structure of the optional YAML configuration file.
+
+# Paths to the executable tools.
+# If not provided, the tool will assume they are in the system's PATH.
+tools_paths:
+  nmap: "nmap"
+  dirsearch: "dirsearch"
+  nikto: "nikto"
+  sqlmap: "sqlmap"
+  sslscan: "sslscan"
+
+# Paths to wordlists used by different modes.
+# Provide full absolute paths.
+wordlists:
+  dir_small: "/usr/share/wordlists/dirb/common.txt"
+  dir_medium: "/usr/share/wordlists/dirbuster/directory-list-2.3-medium.txt"
+  dir_large: "/usr/share/wordlists/dirbuster/directory-list-2.3-big.txt"
+
+# Timeouts in seconds for each tool.
+timeouts:
+  nmap: 1800        # 30 minutes
+  dirscan: 1800     # 30 minutes
+  nikto: 1200       # 20 minutes
+  sslscan: 300      # 5 minutes
+  sqlmap_audit: 300 # 5 minutes
+  sqlmap_deep: 3600 # 1 hour
+
+# OWASP ZAP API integration settings.
+zap:
+  # Your ZAP API key. Find/set it in ZAP > Tools > Options > API
+  api_key: ""
+  # The proxy address of your running ZAP instance
+  proxy: "http://127.0.0.1:8080"
+
+# Base directory to save all scan results.
+# Default is "." (the current working directory).
+output_base_dir: "."
